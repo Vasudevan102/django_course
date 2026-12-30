@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>{{ page_title }}</h1>
+    <p>You are currently building <strong>{{ course_name }}</strong>.</p>
+    <a class="btn" href="{% url 'pages:home' %}">Back to Home</a>
+</section>
+{% endblock %}
+

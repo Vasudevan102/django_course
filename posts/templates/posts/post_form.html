@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>{{ page_title }}</h1>
+    <form method="post" class="stack-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit" class="btn">{{ submit_label|default:"Save" }}</button>
+            <a class="btn btn-secondary" href="{% url 'posts:list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

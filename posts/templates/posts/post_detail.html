@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<article class="card">
+    <h1>{{ post.title }}</h1>
+    <p class="meta">
+        By {{ post.author.username }} &middot; {{ post.created_at|date:"M d, Y H:i" }}
+        {% if not post.is_published %} &middot; <strong>Draft</strong>{% endif %}
+    </p>
+    <p class="post-body">{{ post.body }}</p>
+
+    {% if post.tags.all %}
+        <div class="tag-list">
+            {% for tag in post.tags.all %}
+                <span class="tag">{{ tag.name }}</span>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="actions">
+        <a class="btn btn-secondary" href="{% url 'posts:list' %}">&larr; All Posts</a>
+        {% if user == post.author %}
+            <a class="btn" href="{% url 'posts:edit' post.pk %}">Edit</a>
+            <a class="btn btn-danger" href="{% url 'posts:delete' post.pk %}">Delete</a>
+        {% endif %}
+    </div>
+</article>
+{% endblock %}

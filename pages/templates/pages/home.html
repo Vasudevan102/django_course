@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>{{ page_title }}</h1>
+    <p>{{ welcome_message }}</p>
+    <a class="btn" href="{% url 'pages:about' %}">Learn more about the course</a>
+</section>
+{% endblock %}
+
